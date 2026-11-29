@@ -50,7 +50,7 @@ test('health check reports storage kind and no secrets', async () => {
   const h = await r.json();
   assert.equal(h.storage, process.env.REDIS_URL ? 'tcp' : 'memory');
   assert.equal(h.ok, true);
-  assert.ok(Array.isArray(h.found));
+  assert.equal('found' in h, process.env.HEALTH_DETAILS === '1'); // var names are opt-in
   assert.equal((await fetch(`${base}/api/chat?a=health&x=1`)).status, 400);
 });
 

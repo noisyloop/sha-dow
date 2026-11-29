@@ -17,7 +17,7 @@ It's styled like an old-school imageboard: a pale green board, a `/01/` header, 
 
 Without step 2 the site loads, but the chat says "Storage not set up" instead of crashing.
 
-**Check it:** open `https://<your-site>/api/chat?a=health`. It shows which storage it's using (`rest` or `tcp`), whether it answers (`ok`), and the *names* of the storage variables it can see (never their values).
+**Check it:** open `https://<your-site>/api/chat?a=health`. It shows which storage it's using (`rest` or `tcp`), whether it answers (`ok`), and, only if you set `HEALTH_DETAILS=1` while debugging setup, the *names* of the storage variables it can see (never their values). Unset it afterwards: the endpoint is public.
 
 ## Run it locally
 
@@ -38,7 +38,8 @@ Environment variables:
 | `DAILY_LIMIT` | `100` | Posts allowed per rolling 24h, per session **and** per network |
 | `ALLOWED_ORIGINS` | same host | Comma-separated origins allowed to post |
 | `PORT` | `3000` | Local server port |
-| `TRUST_PROXY` | on for Vercel | Read the client IP from proxy headers and send `Secure` cookies |
+| `TRUST_PROXY` | on for Vercel | Read the client IP from proxy headers and send `Secure` cookies. Only enable it behind a proxy that overwrites `X-Forwarded-For` / `X-Real-IP`; otherwise clients can spoof their IP and dodge rate limits |
+| `HEALTH_DETAILS` | off | Set to `1` to list storage env var names on `/api/chat?a=health` |
 
 ### How it runs on serverless
 
